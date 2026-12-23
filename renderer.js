@@ -179,7 +179,8 @@
     block(id,x,y+1,z,{facing:'south',half:'upper',stock:state === 1 ? 0 : 7});
   }
 
-  const growthAges = {'CR-002':[0,2,5,7],'CJ-002':[0,2,4,7]};
+  const growthAges = {'CR-002':[0,2,5,7],'CJ-002':[0,2,4,7],'CJ-001':[0,2,5,7]};
+  const cookerPhases = ['empty','water','cooking','ready'];
 
   function sceneGeometry(scene, changed, add) {
     const {block,box} = add;
@@ -201,9 +202,15 @@
       scenes.vending.items.forEach((id,index) => vendingCabinet(block,id,(index+.5)*spacing-width/2-.5,0,-.35));
       return;
     }
-    if (scene === 'coffee' || scene === 'tea') {
+    if (scene === 'cooking') {
+      box(-2.7,-.28,-.8,5.4,.28,1.7,'wood');
+      cookerPhases.forEach((phase,index) => block('CJ-008',-2.38+index*1.25,0,-.5,{facing:'south',phase}));
+      return;
+    }
+    if (scene === 'coffee' || scene === 'tea' || scene === 'rice') {
       const plant = scenes[scene].selected;
       box(-2.7,-.28,-.8,5.4,.28,1.7,'earth');
+      if (scene === 'rice') box(-2.65,0,-.75,5.3,.035,1.6,'water');
       growthAges[plant].forEach((age,index) => block(plant,-2.38+index*1.25,0,-.5,{age}));
       return;
     }
@@ -268,7 +275,9 @@
 
   const vendingStates = ['Stocked indicators','Sold-out indicators','Pickup flap open'];
   const demonstrations = {
+    'CJ-001': ['Sprout','Stalk growth','Seed heads','Ripe golden rice'],
     'CJ-002': ['Seedling','Young bush','Trimmed canopy','Bright shoots ready to pick'],
+    'CJ-008': ['Empty','Filled · blue','Cooking · amber','Ready · green'],
     'CR-002': ['Seedling','Leafy shrub','Green cherries','Ripe cherries'],
     'EP-005': ['Empty','1 bucket','2 buckets','3 buckets','4 buckets'],
     'EP-006': ['Empty','2 buckets','4 buckets','6 buckets','8 buckets'],
@@ -295,6 +304,10 @@
     'RJ-028': ['Post only','Straight connection','Corner connection'],
   };
   function itemGeometry(id, state, {block,box}) {
+    if (id === 'CJ-008') {
+      block(id,-.5,0,-.5,{facing:'south',phase:cookerPhases[state]});
+      return;
+    }
     if (demonstrations[id] === vendingStates) {
       vendingCabinet(block,id,-.5,-.38,-.5,state);
       return;
