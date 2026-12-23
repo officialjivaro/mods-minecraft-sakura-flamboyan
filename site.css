@@ -93,6 +93,10 @@ figcaption a:hover { text-decoration: underline; }
 .card-photo { display: block; overflow: hidden; aspect-ratio: 1.94; background: #eae8dd; }
 .card-photo img { height: 100%; object-fit: cover; }
 .card-photo[aria-haspopup="dialog"] { cursor: zoom-in; }
+.supplemental-views { margin-top: 12px; }
+.supplemental-views > p { margin-bottom: 9px; }
+.supplemental-photos { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,100px),1fr)); gap: 8px; }
+.supplemental-photos figcaption { padding: 4px 0 0; font-weight: 650; }
 html:has(.photo-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .photo-viewer {
   width: fit-content;
