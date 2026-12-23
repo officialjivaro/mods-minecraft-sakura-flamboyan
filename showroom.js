@@ -94,8 +94,8 @@
     load.textContent = 'Loading 3D… ';
     loadPromise = (async () => {
       try {
-        await script('models.js');
-        await script('renderer.js');
+        await script('models.js?v=2');
+        await script('renderer.js?v=2');
         renderer = await globalThis.BlockRenderer.create(canvas);
         draw(true);
       } catch (error) {

@@ -95,7 +95,7 @@
   const resolved = Object.fromEntries(Object.keys(models).map(name => [name, resolveModel(name)]));
   function resolveState(block, properties) {
     const state = states[block];
-    const test = (key,value) => String(properties[key] ?? ({facing:'north',type:'bottom',rotation:0}[key] ?? false)) === value;
+    const test = (key,value) => String(value).split('|').includes(String(properties[key] ?? ({facing:'north',type:'bottom',rotation:0}[key] ?? false)));
     if (state.variants) {
       const variants = Object.entries(state.variants);
       const match = variants.find(([selector]) => !selector || selector.split(',').every(pair => test(...pair.split('='))));
@@ -229,6 +229,8 @@
   }
 
   const demonstrations = {
+    'EP-005': ['Empty','1 bucket','2 buckets','3 buckets','4 buckets'],
+    'EP-006': ['Empty','2 buckets','4 buckets','6 buckets','8 buckets'],
     'RD-001': ['Bottom slab','Top slab','Double slab'],
     'RJ-019': ['Bottom slab','Top slab','Double slab'],
     'RJ-026': ['Bottom slab','Top slab','Double slab'],
@@ -246,6 +248,15 @@
     'RJ-028': ['Post only','Straight connection','Corner connection'],
   };
   function itemGeometry(id, state, {block,box}) {
+    if (id === 'EP-005') {
+      block(id,-.5,0,-.5,{facing:'south',water:state*3});
+      return;
+    }
+    if (id === 'EP-006') {
+      block(id,-.5,0,0,{facing:'south',water:state*6,rear:false});
+      block(id,-.5,0,-1,{facing:'south',rear:true});
+      return;
+    }
     const connected = ['RD-019','RD-020','RJ-027','RJ-028'].includes(id);
     const properties = {
       type: ['bottom','top','double'][state] || 'bottom',
