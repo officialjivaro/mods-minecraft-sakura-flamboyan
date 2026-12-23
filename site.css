@@ -269,6 +269,7 @@ footer { background: var(--roof); border-top: 5px solid var(--turquoise); }
 }
 #usd .sprite-mat { background-color: var(--mist); }
 .item-sprite { width: 96px; height: 96px; image-rendering: pixelated; }
+.card-copy > .item-sprite { width: 64px; height: 64px; margin-block: 4px; }
 .wallet-intro { display: flex; align-items: center; gap: 12px 20px; margin-bottom: 18px; }
 .wallet-pocket { background: var(--card); border: 1px solid var(--line); }
 .wallet-pocket figcaption { padding: 9px 12px; }
