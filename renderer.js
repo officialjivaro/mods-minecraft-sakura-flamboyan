@@ -238,6 +238,7 @@
     'RJ-026': ['Bottom slab','Top slab','Double slab'],
     'RD-007': ['Unlit','Lit'],
     'RD-011': ['Post','Glazed screen','Canopy panel'],
+    'SH-016': ['Closed','Raised'],
     'RJ-024': ['Dry gutter','Water in gutter'],
     'RJ-025': ['Grate only','Above gutter','Above water'],
     'RJ-004': ['止','ま','れ'],
@@ -251,6 +252,10 @@
     'RJ-028': ['Post only','Straight connection','Corner connection'],
   };
   function itemGeometry(id, state, {block,box}) {
+    if (id === 'SH-016') {
+      block(id,-.5,0,-.5,{facing:'south',open:state === 1,top:true,left_rail:true,right_rail:true});
+      return;
+    }
     if (id === 'EP-005') {
       block(id,-.5,0,-.5,{facing:'south',water:state*3});
       return;
