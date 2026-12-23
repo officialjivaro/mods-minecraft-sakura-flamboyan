@@ -50,7 +50,7 @@
     $('item-photo').hidden = !item.photo;
     $('item-catalog').href = 'catalog.html#' + current;
     const states = itemMode ? globalThis.BlockRenderer?.demonstrations[current] : example.action;
-    state.disabled = !states || failed;
+    state.disabled = !states || states.length < 2 || failed;
     $('state-label').textContent = itemMode ? (item.stateLabel || 'Block state') : 'Scene state';
     state.replaceChildren(...(states || ['Default']).map((label,index) => new Option(label,index)));
     state.value = String(itemMode ? option : sceneOption);
@@ -94,8 +94,8 @@
     load.textContent = 'Loading 3D… ';
     loadPromise = (async () => {
       try {
-        await script('models.js?v=5');
-        await script('renderer.js?v=5');
+        await script('models.js?v=6');
+        await script('renderer.js?v=6');
         renderer = await globalThis.BlockRenderer.create(canvas);
         draw(true);
       } catch (error) {

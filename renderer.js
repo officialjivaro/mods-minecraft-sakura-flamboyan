@@ -169,8 +169,21 @@
     box(x+.8,2.27,z+.12,.49,.43,.6,texture);
   }
 
+  function shopDoor(block,x,y,z) {
+    block('SH-001',x,y,z,{facing:'south',half:'lower',hinge:'left',open:false});
+    block('SH-001',x,y+1,z,{facing:'south',half:'upper',hinge:'left',open:false});
+  }
+
   function sceneGeometry(scene, changed, add) {
     const {block,box} = add;
+    if (scene === 'shops') {
+      box(-2.9,-.25,-1,5.8,.25,3.6,'wood');
+      shopDoor(block,-2.55,0,-.15);
+      block('SH-002',-1.23,0,-.15);
+      block('SH-003',.09,0,-.15);
+      block('SH-006',1.41,0,-.15);
+      return;
+    }
     const canal = scene === 'canal';
     const puerto = scene === 'puerto';
     const road = puerto ? 'RP-001' : 'RJ-001';
@@ -252,6 +265,10 @@
     'RJ-028': ['Post only','Straight connection','Corner connection'],
   };
   function itemGeometry(id, state, {block,box}) {
+    if (id === 'SH-001') {
+      shopDoor(block,-.5,-.38,-.5);
+      return;
+    }
     if (id === 'SH-016') {
       block(id,-.5,0,-.5,{facing:'south',open:state === 1,top:true,left_rail:true,right_rail:true});
       return;
