@@ -179,7 +179,7 @@
     block(id,x,y+1,z,{facing:'south',half:'upper',stock:state === 1 ? 0 : 7});
   }
 
-  const coffeeAges = [0,2,5,7];
+  const growthAges = {'CR-002':[0,2,5,7],'CJ-002':[0,2,4,7]};
 
   function sceneGeometry(scene, changed, add) {
     const {block,box} = add;
@@ -201,9 +201,10 @@
       scenes.vending.items.forEach((id,index) => vendingCabinet(block,id,(index+.5)*spacing-width/2-.5,0,-.35));
       return;
     }
-    if (scene === 'coffee') {
+    if (scene === 'coffee' || scene === 'tea') {
+      const plant = scenes[scene].selected;
       box(-2.7,-.28,-.8,5.4,.28,1.7,'earth');
-      coffeeAges.forEach((age,index) => block('CR-002',-2.38+index*1.25,0,-.5,{age}));
+      growthAges[plant].forEach((age,index) => block(plant,-2.38+index*1.25,0,-.5,{age}));
       return;
     }
     const canal = scene === 'canal';
@@ -267,6 +268,7 @@
 
   const vendingStates = ['Stocked indicators','Sold-out indicators','Pickup flap open'];
   const demonstrations = {
+    'CJ-002': ['Seedling','Young bush','Trimmed canopy','Bright shoots ready to pick'],
     'CR-002': ['Seedling','Leafy shrub','Green cherries','Ripe cherries'],
     'EP-005': ['Empty','1 bucket','2 buckets','3 buckets','4 buckets'],
     'EP-006': ['Empty','2 buckets','4 buckets','6 buckets','8 buckets'],
@@ -297,8 +299,8 @@
       vendingCabinet(block,id,-.5,-.38,-.5,state);
       return;
     }
-    if (id === 'CR-002') {
-      block(id,-.5,0,-.5,{age:coffeeAges[state]});
+    if (growthAges[id]) {
+      block(id,-.5,0,-.5,{age:growthAges[id][state]});
       return;
     }
     if (id === 'SH-001') {
