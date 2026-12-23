@@ -119,14 +119,15 @@
   const entries = ['', ...Object.keys(items)];
   function geometry(atlasHeight) {
     const vertices = [];
-    function appendFace(points, normal, uv, rotation, tex, item) {
+    const glass = [];
+    function appendFace(points, normal, uv, rotation, tex, item, target = vertices) {
       const [x1,y1,x2,y2] = uv;
       const corners = [[x1,y1],[x2,y1],[x2,y2],[x1,y2]];
       const [tx,ty] = tilePosition(tex);
       const shade = Math.max(.55, .78 + normal[0]*.13 + normal[1]*.21 + normal[2]*.09);
       for (const i of [0,1,2,0,2,3]) {
         const [u,v] = corners[(i + rotation/90) % 4];
-        vertices.push(...points[i],(tx+.5+u*31/16)/atlasWidth,(ty+.5+v*31/16)/atlasHeight,shade,entries.indexOf(item));
+        target.push(...points[i],(tx+.5+u*31/16)/atlasWidth,(ty+.5+v*31/16)/atlasHeight,shade,entries.indexOf(item));
       }
     }
     function block(item, x,y,z, properties = {}, spin = 0, variant = 0) {
@@ -144,9 +145,10 @@
               return [point[0]/16+x,point[1]/16+y,point[2]/16+z];
             });
             let texture = face.texture;
-            while (texture.startsWith('#')) texture = model.textures[texture.slice(1)];
+            while (typeof texture === 'string' && texture.startsWith('#')) texture = model.textures[texture.slice(1)];
+            const sprite = typeof texture === 'string' ? texture : texture.sprite;
             const light = rotate(normal,[0,0,0],'y',-(state.y || 0) + spin);
-            appendFace(moved,light,face.uv || uv,face.rotation || 0,shortName(texture),item);
+            appendFace(moved,light,face.uv || uv,face.rotation || 0,shortName(sprite),item,texture.force_translucent ? glass : vertices);
           }
         }
       }
@@ -156,7 +158,7 @@
         appendFace(points,normal,[0,0,16,16],0,tex,item);
       }
     }
-    return {vertices,block,box};
+    return {vertices,glass,block,box};
   }
 
   function tree(box,x,z,pink) {
@@ -235,6 +237,7 @@
     'RJ-019': ['Bottom slab','Top slab','Double slab'],
     'RJ-026': ['Bottom slab','Top slab','Double slab'],
     'RD-007': ['Unlit','Lit'],
+    'RD-011': ['Post','Glazed screen','Canopy panel'],
     'RJ-024': ['Dry gutter','Water in gutter'],
     'RJ-025': ['Grate only','Above gutter','Above water'],
     'RJ-004': ['止','ま','れ'],
@@ -265,14 +268,17 @@
       north: connected && state > 0,
       south: connected && state === 1,
       east: connected && state === 2,
-      facing: ['RJ-005','RP-005'].includes(id) ? 'south' : 'north',
+      facing: ['RJ-005','RP-005','RD-010','RD-011','RD-012'].includes(id) ? 'south' : 'north',
+      base: id === 'RD-011',
+      top: id === 'RD-011',
     };
     if (id === 'RJ-025' && state > 0) block('RJ-024',-.5,0,-.5);
     if ((id === 'RJ-025' && state === 2) || (id === 'RJ-024' && state === 1)) {
       box(-.31,.37,-.5,.62,.01,1,'water');
     }
     const variant = items[id].blocks.length > 1 ? state : 0;
-    block(id,-.5,0,-.5,properties,0,variant);
+    const lift = id === 'RD-011' && variant === 2 ? .45 : 0;
+    block(id,-.5,lift,-.5,properties,0,variant);
   }
 
   const vertexShader = `
@@ -295,23 +301,24 @@
     precision mediump float;
     uniform sampler2D image;
     uniform float night, selected;
-    uniform bool picking;
+    uniform bool picking, translucent;
     varying vec2 texCoord;
     varying float brightness, entryId;
     void main() {
       vec4 texel = texture2D(image,texCoord);
-      if (texel.a < 0.48) discard;
+      float opacity = translucent ? texel.a : 1.0;
+      if (texel.a < (translucent ? .01 : .48)) discard;
       if (picking) {
         gl_FragColor = vec4(entryId/255.0,0.0,0.0,1.0);
       } else {
         vec3 tint = mix(vec3(1.0),vec3(.52,.62,.86),night);
         float highlight = selected > .0 && abs(entryId-selected) < .5 ? .10 : .0;
-        gl_FragColor = vec4(texel.rgb * brightness * tint + vec3(highlight,highlight*.8,highlight*.4),1.0);
+        gl_FragColor = vec4((texel.rgb * brightness * tint + vec3(highlight,highlight*.8,highlight*.4)) * opacity,opacity);
       }
     }`;
 
   async function create(canvas) {
-    const gl = canvas.getContext('webgl',{alpha:true, antialias:true, premultipliedAlpha:false});
+    const gl = canvas.getContext('webgl',{alpha:true, antialias:true, premultipliedAlpha:true});
     if (!gl) throw Error('WebGL unavailable');
     const sheet = await atlas();
     const program = gl.createProgram();
@@ -340,10 +347,11 @@
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
-    const uniforms = Object.fromEntries(['right','up','front','target','scale','night','selected','picking']
+    const uniforms = Object.fromEntries(['right','up','front','target','scale','night','selected','picking','translucent']
       .map(name => [name,gl.getUniformLocation(program,name)]));
 
     let count = 0;
+    let glassCount = 0;
     let mode = 'scene';
     let selected = '';
     let night = false;
@@ -372,7 +380,20 @@
       gl.uniform1f(uniforms.night,night ? 1 : 0);
       gl.uniform1f(uniforms.selected,inspect ? 0 : entries.indexOf(selected));
       gl.uniform1i(uniforms.picking,picking ? 1 : 0);
+      gl.uniform1i(uniforms.translucent,0);
       gl.drawArrays(gl.TRIANGLES,0,count);
+      if (glassCount && !picking) {
+        gl.uniform1i(uniforms.translucent,1);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+        gl.enable(gl.CULL_FACE);
+        gl.frontFace(gl.CW);
+        gl.depthMask(false);
+        gl.drawArrays(gl.TRIANGLES,count,glassCount);
+        gl.depthMask(true);
+        gl.disable(gl.CULL_FACE);
+        gl.disable(gl.BLEND);
+      }
     }
     function reset() {
       yaw = mode === 'item' ? .62 : .65;
@@ -388,7 +409,8 @@
       if (mode === 'item') itemGeometry(item,state,add);
       else sceneGeometry(scene,state,add);
       count = add.vertices.length / 7;
-      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(add.vertices),gl.STATIC_DRAW);
+      glassCount = add.glass.length / 7;
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(add.vertices.concat(add.glass)),gl.STATIC_DRAW);
       if (resetView || yaw === undefined) reset();
       else render();
     }
