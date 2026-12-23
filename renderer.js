@@ -179,8 +179,11 @@
     block(id,x,y+1,z,{facing:'south',half:'upper',stock:state === 1 ? 0 : 7});
   }
 
-  const growthAges = {'CR-001':[0,1,2,3,4,5],'CR-002':[0,2,5,7],'CJ-002':[0,2,4,7],'CJ-001':[0,2,5,7],'CR-003':[0,2,4,7],'CR-004':[0,2,4,7]};
-  const cookerPhases = ['empty','water','cooking','ready'];
+  const growthAges = {'CR-001':[0,1,2,3,4,5],'CR-002':[0,2,5,7],'CJ-002':[0,2,4,7],'CJ-001':[0,2,5,7],'CR-003':[0,2,4,7],'CR-004':[0,2,4,7],'CJ-003':[0,2,4,7],'CJ-004':[0,2,4,7]};
+  const kitchenPhases = {
+    'CJ-008':['empty','water','cooking','ready'],
+    'CJ-009':['empty','prep','simmering','ready'],
+  };
 
   function plantain(block,x,y,z,age) {
     const facing = 'south';
@@ -208,12 +211,13 @@
       scenes.vending.items.forEach((id,index) => vendingCabinet(block,id,(index+.5)*spacing-width/2-.5,0,-.35));
       return;
     }
-    if (scene === 'cooking') {
+    const selected = scenes[scene]?.selected;
+    if (kitchenPhases[selected]) {
       box(-2.7,-.28,-.8,5.4,.28,1.7,'wood');
-      cookerPhases.forEach((phase,index) => block('CJ-008',-2.38+index*1.25,0,-.5,{facing:'south',phase}));
+      kitchenPhases[selected].forEach((phase,index) => block(selected,-2.38+index*1.25,0,-.5,{facing:'south',phase}));
       return;
     }
-    const plant = scenes[scene]?.selected;
+    const plant = selected;
     if (scene === 'plantain') {
       box(-3.35,-.28,-2.25,6.7,.28,4.5,'earth');
       growthAges[plant].forEach((age,index) => plantain(block,-2.6+(index%3)*2.1,0,index < 3 ? .95 : -1.65,age));
@@ -288,7 +292,10 @@
   const demonstrations = {
     'CJ-001': ['Sprout','Stalk growth','Seed heads','Ripe golden rice'],
     'CJ-002': ['Seedling','Young bush','Trimmed canopy','Bright shoots ready to pick'],
+    'CJ-003': ['Seedling','Young leaves','Root forming','Ripe daikon'],
+    'CJ-004': ['Seedling','Young blades','White shanks forming','Ready to pick'],
     'CJ-008': ['Empty','Filled · blue','Cooking · amber','Ready · green'],
+    'CJ-009': ['Empty','Filled','Simmering','Ready to serve'],
     'CR-001': ['Shoot','Young plant','Mature plant','Purple blossom','Green bunch','Ripe yellow bunch'],
     'CR-002': ['Seedling','Leafy shrub','Green cherries','Ripe cherries'],
     'CR-003': ['Seedling','Young plant','Yellow flowers','Ripe pods'],
@@ -322,8 +329,8 @@
       plantain(block,-.5,-.4,-.5,growthAges[id][state]);
       return;
     }
-    if (id === 'CJ-008') {
-      block(id,-.5,0,-.5,{facing:'south',phase:cookerPhases[state]});
+    if (kitchenPhases[id]) {
+      block(id,-.5,0,-.5,{facing:'south',phase:kitchenPhases[id][state]});
       return;
     }
     if (demonstrations[id] === vendingStates) {
