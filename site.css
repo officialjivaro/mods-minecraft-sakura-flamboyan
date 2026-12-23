@@ -142,6 +142,8 @@ html:has(.photo-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .district-card h3 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .district-card h3 span { font: 18px/1 sans-serif; color: var(--red); }
 .card-copy p:not(.eyebrow) { color: var(--muted); }
+.asset-description { margin-bottom: 5px; }
+.asset-code { display: block; margin-bottom: 7px; color: var(--ink); font-size: 11px; overflow-wrap: anywhere; }
 .card-copy .text-link { color: var(--red-dark); }
 .recent { padding-block: 36px 44px; background: #ede6df; border-top: 1px solid var(--line); }
 .recent-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 24px; }
