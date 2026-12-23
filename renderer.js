@@ -174,14 +174,22 @@
     block('SH-001',x,y+1,z,{facing:'south',half:'upper',hinge:'left',open:false});
   }
 
+  function vendingCabinet(block,x,y,z,state = 0) {
+    block('SH-012',x,y,z,{facing:'south',half:'lower',dispensing:state === 2});
+    block('SH-012',x,y+1,z,{facing:'south',half:'upper',stock:state === 1 ? 0 : 7});
+  }
+
   function sceneGeometry(scene, changed, add) {
     const {block,box} = add;
     if (scene === 'shops') {
-      box(-2.9,-.25,-1,5.8,.25,3.6,'wood');
-      shopDoor(block,-2.55,0,-.15);
-      block('SH-002',-1.23,0,-.15);
-      block('SH-003',.09,0,-.15);
-      block('SH-006',1.41,0,-.15);
+      const vending = items['SH-012'];
+      const shift = vending ? .66 : 0;
+      box(-2.9-shift,-.25,-1,5.8+2*shift,.25,3.6,'wood');
+      shopDoor(block,-2.55-shift,0,-.15);
+      block('SH-002',-1.23-shift,0,-.15);
+      block('SH-003',.09-shift,0,-.15);
+      block('SH-006',1.41-shift,0,-.15);
+      if (vending) vendingCabinet(block,2.73-shift,0,-.15);
       return;
     }
     const canal = scene === 'canal';
@@ -251,6 +259,7 @@
     'RJ-026': ['Bottom slab','Top slab','Double slab'],
     'RD-007': ['Unlit','Lit'],
     'RD-011': ['Post','Glazed screen','Canopy panel'],
+    'SH-012': ['Stocked indicators','Sold-out indicators','Pickup flap open'],
     'SH-016': ['Closed','Raised'],
     'RJ-024': ['Dry gutter','Water in gutter'],
     'RJ-025': ['Grate only','Above gutter','Above water'],
@@ -265,6 +274,10 @@
     'RJ-028': ['Post only','Straight connection','Corner connection'],
   };
   function itemGeometry(id, state, {block,box}) {
+    if (id === 'SH-012') {
+      vendingCabinet(block,-.5,-.38,-.5,state);
+      return;
+    }
     if (id === 'SH-001') {
       shopDoor(block,-.5,-.38,-.5);
       return;
