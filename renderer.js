@@ -179,7 +179,7 @@
     block(id,x,y+1,z,{facing:'south',half:'upper',stock:state === 1 ? 0 : 7});
   }
 
-  const growthAges = {'CR-002':[0,2,5,7],'CJ-002':[0,2,4,7],'CJ-001':[0,2,5,7]};
+  const growthAges = {'CR-002':[0,2,5,7],'CJ-002':[0,2,4,7],'CJ-001':[0,2,5,7],'CR-003':[0,2,4,7],'CR-004':[0,2,4,7]};
   const cookerPhases = ['empty','water','cooking','ready'];
 
   function sceneGeometry(scene, changed, add) {
@@ -207,8 +207,8 @@
       cookerPhases.forEach((phase,index) => block('CJ-008',-2.38+index*1.25,0,-.5,{facing:'south',phase}));
       return;
     }
-    if (scene === 'coffee' || scene === 'tea' || scene === 'rice') {
-      const plant = scenes[scene].selected;
+    const plant = scenes[scene]?.selected;
+    if (growthAges[plant]) {
       box(-2.7,-.28,-.8,5.4,.28,1.7,'earth');
       if (scene === 'rice') box(-2.65,0,-.75,5.3,.035,1.6,'water');
       growthAges[plant].forEach((age,index) => block(plant,-2.38+index*1.25,0,-.5,{age}));
@@ -279,6 +279,8 @@
     'CJ-002': ['Seedling','Young bush','Trimmed canopy','Bright shoots ready to pick'],
     'CJ-008': ['Empty','Filled · blue','Cooking · amber','Ready · green'],
     'CR-002': ['Seedling','Leafy shrub','Green cherries','Ripe cherries'],
+    'CR-003': ['Seedling','Young plant','Yellow flowers','Ripe pods'],
+    'CR-004': ['Seedling','Young leaves','Growing rosette','Ready to harvest'],
     'EP-005': ['Empty','1 bucket','2 buckets','3 buckets','4 buckets'],
     'EP-006': ['Empty','2 buckets','4 buckets','6 buckets','8 buckets'],
     'RD-001': ['Bottom slab','Top slab','Double slab'],
