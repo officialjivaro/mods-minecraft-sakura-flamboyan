@@ -1,6 +1,6 @@
 (() => {
   const {states, models, textures} = globalThis.ShowroomModels;
-  const {items} = globalThis.ShowroomData;
+  const {items,scenes} = globalThis.ShowroomData;
   const radians = angle => angle * Math.PI / 180;
   const shortName = name => name.split('/').at(-1);
   const terrain = {
@@ -174,10 +174,12 @@
     block('SH-001',x,y+1,z,{facing:'south',half:'upper',hinge:'left',open:false});
   }
 
-  function vendingCabinet(block,x,y,z,state = 0) {
-    block('SH-012',x,y,z,{facing:'south',half:'lower',dispensing:state === 2});
-    block('SH-012',x,y+1,z,{facing:'south',half:'upper',stock:state === 1 ? 0 : 7});
+  function vendingCabinet(block,id,x,y,z,state = 0) {
+    block(id,x,y,z,{facing:'south',half:'lower',dispensing:state === 2});
+    block(id,x,y+1,z,{facing:'south',half:'upper',stock:state === 1 ? 0 : 7});
   }
+
+  const coffeeAges = [0,2,5,7];
 
   function sceneGeometry(scene, changed, add) {
     const {block,box} = add;
@@ -189,7 +191,19 @@
       block('SH-002',-1.23-shift,0,-.15);
       block('SH-003',.09-shift,0,-.15);
       block('SH-006',1.41-shift,0,-.15);
-      if (vending) vendingCabinet(block,2.73-shift,0,-.15);
+      if (vending) vendingCabinet(block,'SH-012',2.73-shift,0,-.15);
+      return;
+    }
+    if (scene === 'vending') {
+      const spacing = 1.4;
+      const width = spacing * scenes.vending.items.length;
+      box(-width/2,-.22,-.85,width,.22,2.5,'wood');
+      scenes.vending.items.forEach((id,index) => vendingCabinet(block,id,(index+.5)*spacing-width/2-.5,0,-.35));
+      return;
+    }
+    if (scene === 'coffee') {
+      box(-2.7,-.28,-.8,5.4,.28,1.7,'earth');
+      coffeeAges.forEach((age,index) => block('CR-002',-2.38+index*1.25,0,-.5,{age}));
       return;
     }
     const canal = scene === 'canal';
@@ -251,7 +265,9 @@
     }
   }
 
+  const vendingStates = ['Stocked indicators','Sold-out indicators','Pickup flap open'];
   const demonstrations = {
+    'CR-002': ['Seedling','Leafy shrub','Green cherries','Ripe cherries'],
     'EP-005': ['Empty','1 bucket','2 buckets','3 buckets','4 buckets'],
     'EP-006': ['Empty','2 buckets','4 buckets','6 buckets','8 buckets'],
     'RD-001': ['Bottom slab','Top slab','Double slab'],
@@ -259,7 +275,10 @@
     'RJ-026': ['Bottom slab','Top slab','Double slab'],
     'RD-007': ['Unlit','Lit'],
     'RD-011': ['Post','Glazed screen','Canopy panel'],
-    'SH-012': ['Stocked indicators','Sold-out indicators','Pickup flap open'],
+    'SH-012': vendingStates,
+    'SH-013': vendingStates,
+    'SH-014': vendingStates,
+    'SH-015': vendingStates,
     'SH-016': ['Closed','Raised'],
     'RJ-024': ['Dry gutter','Water in gutter'],
     'RJ-025': ['Grate only','Above gutter','Above water'],
@@ -274,8 +293,12 @@
     'RJ-028': ['Post only','Straight connection','Corner connection'],
   };
   function itemGeometry(id, state, {block,box}) {
-    if (id === 'SH-012') {
-      vendingCabinet(block,-.5,-.38,-.5,state);
+    if (demonstrations[id] === vendingStates) {
+      vendingCabinet(block,id,-.5,-.38,-.5,state);
+      return;
+    }
+    if (id === 'CR-002') {
+      block(id,-.5,0,-.5,{age:coffeeAges[state]});
       return;
     }
     if (id === 'SH-001') {
