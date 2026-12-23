@@ -179,8 +179,14 @@
     block(id,x,y+1,z,{facing:'south',half:'upper',stock:state === 1 ? 0 : 7});
   }
 
-  const growthAges = {'CR-002':[0,2,5,7],'CJ-002':[0,2,4,7],'CJ-001':[0,2,5,7],'CR-003':[0,2,4,7],'CR-004':[0,2,4,7]};
+  const growthAges = {'CR-001':[0,1,2,3,4,5],'CR-002':[0,2,5,7],'CJ-002':[0,2,4,7],'CJ-001':[0,2,5,7],'CR-003':[0,2,4,7],'CR-004':[0,2,4,7]};
   const cookerPhases = ['empty','water','cooking','ready'];
+
+  function plantain(block,x,y,z,age) {
+    const facing = 'south';
+    block('CR-001',x,y,z,{age,half:'lower',facing});
+    block('CR-001',x,y+1,z,{age,half:'upper',facing});
+  }
 
   function sceneGeometry(scene, changed, add) {
     const {block,box} = add;
@@ -208,6 +214,11 @@
       return;
     }
     const plant = scenes[scene]?.selected;
+    if (scene === 'plantain') {
+      box(-3.35,-.28,-2.25,6.7,.28,4.5,'earth');
+      growthAges[plant].forEach((age,index) => plantain(block,-2.6+(index%3)*2.1,0,index < 3 ? .95 : -1.65,age));
+      return;
+    }
     if (growthAges[plant]) {
       box(-2.7,-.28,-.8,5.4,.28,1.7,'earth');
       if (scene === 'rice') box(-2.65,0,-.75,5.3,.035,1.6,'water');
@@ -278,6 +289,7 @@
     'CJ-001': ['Sprout','Stalk growth','Seed heads','Ripe golden rice'],
     'CJ-002': ['Seedling','Young bush','Trimmed canopy','Bright shoots ready to pick'],
     'CJ-008': ['Empty','Filled · blue','Cooking · amber','Ready · green'],
+    'CR-001': ['Shoot','Young plant','Mature plant','Purple blossom','Green bunch','Ripe yellow bunch'],
     'CR-002': ['Seedling','Leafy shrub','Green cherries','Ripe cherries'],
     'CR-003': ['Seedling','Young plant','Yellow flowers','Ripe pods'],
     'CR-004': ['Seedling','Young leaves','Growing rosette','Ready to harvest'],
@@ -306,6 +318,10 @@
     'RJ-028': ['Post only','Straight connection','Corner connection'],
   };
   function itemGeometry(id, state, {block,box}) {
+    if (id === 'CR-001') {
+      plantain(block,-.5,-.4,-.5,growthAges[id][state]);
+      return;
+    }
     if (id === 'CJ-008') {
       block(id,-.5,0,-.5,{facing:'south',phase:cookerPhases[state]});
       return;
