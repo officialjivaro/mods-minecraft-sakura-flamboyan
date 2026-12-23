@@ -7,6 +7,45 @@ if (globalThis.legacyIds?.includes(fragment())) {
   location.replace('catalog.html#' + fragment());
 }
 
+const photoLinks = document.querySelectorAll('a.card-photo[href$=".png"]');
+if (photoLinks.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+  const viewer = document.createElement('dialog');
+  viewer.className = 'photo-viewer';
+  viewer.setAttribute('aria-labelledby', 'photo-viewer-title');
+  viewer.innerHTML = `
+    <div class="photo-viewer-header">
+      <h2 id="photo-viewer-title"></h2>
+      <button type="button" aria-label="Close screenshot" autofocus>×</button>
+    </div>
+    <img alt="">
+  `;
+  document.body.append(viewer);
+  const title = viewer.querySelector('h2');
+  const enlarged = viewer.querySelector('img');
+  let opener;
+
+  for (const link of photoLinks) {
+    const thumbnail = link.querySelector('img');
+    if (!thumbnail) continue;
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      title.textContent = link.closest('article')?.querySelector('h3')?.textContent || thumbnail.alt;
+      enlarged.alt = thumbnail.alt;
+      enlarged.src = link.href;
+      viewer.showModal();
+    });
+  }
+
+  viewer.querySelector('button').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => opener?.focus({preventScroll:true}));
+}
+
 const filterBar = document.querySelector('[data-filter-group]');
 if (filterBar) {
   const cards = [...document.querySelectorAll('[data-results] article')];
