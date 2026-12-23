@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse finished Minecraft blocks from Sakura Flamboyan, a Japanese and Puerto Rican survival building project.">
+  <title>Sakura Flamboyan · Block gallery</title>
+  <style>
+    :root {color-scheme:light;--paper:#f8f4e9;--ink:#232b24;--forest:#244636;--muted:#5e6556;--line:#d9d0b9;--clay:#a64530}
+    * {box-sizing:border-box}
+    body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+    a {color:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible {outline:3px solid var(--clay);outline-offset:4px}
+    .wrap {width:min(1160px,calc(100% - 48px));margin:auto}
+    .mast {display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+    .brand {color:var(--forest);font-weight:800}
+    .brand span {color:var(--clay);font-size:1.35em;margin-right:.35em}
+    .mast a {text-underline-offset:5px;color:var(--muted)}
+    .intro {display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:45px 0 42px}
+    h1,h2,h3,p {margin:0}
+    h1 {font:clamp(2.8rem,6.5vw,6rem)/.97 Georgia,serif;letter-spacing:-.057em;color:var(--forest)}
+    .intro p {max-width:35ch;margin-top:19px;color:var(--muted);font-size:1.1rem}
+    .features {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .features a {position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:7px;background:var(--forest);color:white}
+    .features img {width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+    .features span {position:absolute;bottom:0;left:0;right:0;padding:30px 11px 9px;background:linear-gradient(transparent,#1a211beb);font-size:.86rem;font-weight:700}
+    #gallery {border-top:1px solid var(--line);padding:29px 0 60px}
+    h2 {font:2.05rem/1.14 Georgia,serif;color:var(--forest)}
+    .tools {display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0 8px}
+    .regions {display:flex;gap:.45rem;flex-wrap:wrap}
+    button,input {font:inherit;color:inherit}
+    button {cursor:pointer}
+    .regions button {border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 13px}
+    .regions [aria-pressed="true"] {background:var(--forest);color:white;border-color:var(--forest)}
+    input {padding:7px 12px;border-radius:5px;border:1px solid var(--line);background:#fffdf7;max-width:100%}
+    #count {font-size:.86rem;color:var(--muted);margin:0 0 15px}
+    .cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card {overflow:hidden;background:#fffdf7;border:1px solid var(--line);border-radius:8px;scroll-margin:16px}
+    .card:target {outline:3px solid var(--clay);outline-offset:3px}
+    .shot {display:block;aspect-ratio:16/9;background:#e8e1cc;overflow:hidden}
+    .shot img {width:100%;height:100%;object-fit:cover;display:block;transition:transform .18s ease-out}
+    .shot:hover img {transform:scale(1.035)}
+    .empty {display:grid;place-items:center;color:var(--muted)}
+    .card-text {padding:12px 14px 14px}
+    .card-text small {color:var(--muted);font-size:.77rem}
+    .card h3 {font-size:1.07rem;line-height:1.3;margin-top:2px}
+    .card h3 a {text-decoration:none}
+    .card h3 a:hover {text-decoration:underline;text-underline-offset:3px}
+    dialog {padding:0;width:min(1100px,95vw);max-height:94vh;background:#1e2c23;color:#f9f5e9;border:0;border-radius:9px}
+    dialog::backdrop {background:#102318d9}
+    dialog img {display:block;width:100%;max-height:80vh;object-fit:contain;background:#111a15}
+    .caption {display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:15px}
+    .caption button {background:transparent;color:inherit;border:1px solid #879589;border-radius:5px;padding:3px 10px}
+    footer {padding:18px 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+    @media (max-width:800px) {.cards {grid-template-columns:repeat(2,minmax(0,1fr))}.intro {gap:25px}}
+    @media (max-width:550px) {.wrap {width:calc(100% - 28px)}.intro {grid-template-columns:1fr;padding:30px 0 28px;gap:23px}.features a {aspect-ratio:4/3}.cards {grid-template-columns:1fr}.tools input {width:100%}}
+    @media (prefers-reduced-motion:reduce) {.shot img {transition:none}}
+  </style>
+</head>
+<body>
+  <header class="mast wrap">
+    <span class="brand"><span aria-hidden="true">✿</span>Sakura Flamboyan</span>
+    <a href="#gallery">Browse gallery</a>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">A town built<br>block by block.</h1>
+        <p>Explore the pieces we’ve made for Japanese and Puerto Rican towns in Minecraft.</p>
+      </div>
+      <div class="features">
+        <a href="#JH-011"><img src="JH-011.png" alt="Japanese roofs in Minecraft"><span>Japanese roofs</span></a>
+<a href="#PH-011"><img src="PH-011.png" alt="Puerto Rican balconies in Minecraft"><span>Puerto Rican balconies</span></a>
+      </div>
+    </section>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Block gallery</h2>
+      <div class="tools" hidden>
+        <div class="regions" role="group" aria-label="Region">
+          <button type="button" data-region="" aria-pressed="true">All</button>
+          <button type="button" data-region="japan" aria-pressed="false">Japan</button>
+          <button type="button" data-region="puerto-rico" aria-pressed="false">Puerto Rico</button>
+          <button type="button" data-region="shared" aria-pressed="false">Shared</button>
+        </div>
+        <input id="search" type="search" placeholder="Find a block" aria-label="Find a block">
+      </div>
+      <p id="count" aria-live="polite">39 finished pieces · Newest first</p>
+      <div class="cards">
+        <article class="card" id="JH-011" data-region="japan"><a class="shot" href="JH-011.png" aria-label="Enlarge Dark roof tile"><img src="JH-011.png" alt="Dark roof tile in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.9</small><h3><a href="#JH-011">Dark roof tile</a></h3></div></article>
+<article class="card" id="JH-012" data-region="japan"><a class="shot" href="JH-012.png" aria-label="Enlarge Roof ridge cap"><img src="JH-012.png" alt="Roof ridge cap in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.9</small><h3><a href="#JH-012">Roof ridge cap</a></h3></div></article>
+<article class="card" id="JH-013" data-region="japan"><a class="shot" href="JH-013.png" aria-label="Enlarge Tiled eave"><img src="JH-013.png" alt="Tiled eave in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.9</small><h3><a href="#JH-013">Tiled eave</a></h3></div></article>
+<article class="card" id="PH-011" data-region="puerto-rico"><a class="shot" href="PH-011.png" aria-label="Enlarge Iron balcony railing"><img src="PH-011.png" alt="Iron balcony railing in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.9</small><h3><a href="#PH-011">Iron balcony railing</a></h3></div></article>
+<article class="card" id="PH-012" data-region="puerto-rico"><a class="shot" href="PH-012.png" aria-label="Enlarge Colonial balcony slab"><img src="PH-012.png" alt="Colonial balcony slab in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.9</small><h3><a href="#PH-012">Colonial balcony slab</a></h3></div></article>
+<article class="card" id="PH-015" data-region="puerto-rico"><a class="shot" href="PH-015.png" aria-label="Enlarge Terracotta roof tile"><img src="PH-015.png" alt="Terracotta roof tile in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.9</small><h3><a href="#PH-015">Terracotta roof tile</a></h3></div></article>
+<article class="card" id="PH-016" data-region="puerto-rico"><a class="shot" href="PH-016.png" aria-label="Enlarge Terracotta ridge cap"><img src="PH-016.png" alt="Terracotta ridge cap in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.9</small><h3><a href="#PH-016">Terracotta ridge cap</a></h3></div></article>
+<article class="card" id="CP-012" data-region="shared"><a class="shot" href="CP-012.png" aria-label="Enlarge Sloped roof panel"><img src="CP-012.png" alt="Sloped roof panel in Minecraft" loading="lazy"></a><div class="card-text"><small>Shared · Block · 0.1.9</small><h3><a href="#CP-012">Sloped roof panel</a></h3></div></article>
+<article class="card" id="BP-001" data-region="japan"><a class="shot" href="BP-001.png" aria-label="Enlarge Traditional Japanese house"><img src="BP-001.png" alt="Traditional Japanese house in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Blueprint · 0.1.9</small><h3><a href="#BP-001">Traditional Japanese house</a></h3></div></article>
+<article class="card" id="BP-002" data-region="puerto-rico"><a class="shot" href="BP-002.png" aria-label="Enlarge Traditional Puerto Rican house"><img src="BP-002.png" alt="Traditional Puerto Rican house in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Blueprint · 0.1.9</small><h3><a href="#BP-002">Traditional Puerto Rican house</a></h3></div></article>
+<article class="card" id="JH-006" data-region="japan"><a class="shot" href="JH-006.png" aria-label="Enlarge Shoji sliding door"><img src="JH-006.png" alt="Shoji sliding door in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.8</small><h3><a href="#JH-006">Shoji sliding door</a></h3></div></article>
+<article class="card" id="JH-007" data-region="japan"><a class="shot" href="JH-007.png" aria-label="Enlarge Fusuma sliding door"><img src="JH-007.png" alt="Fusuma sliding door in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.8</small><h3><a href="#JH-007">Fusuma sliding door</a></h3></div></article>
+<article class="card" id="JH-008" data-region="japan"><a class="shot" href="JH-008.png" aria-label="Enlarge Shoji window"><img src="JH-008.png" alt="Shoji window in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.8</small><h3><a href="#JH-008">Shoji window</a></h3></div></article>
+<article class="card" id="JH-009" data-region="japan"><a class="shot" href="JH-009.png" aria-label="Enlarge Cedar lattice screen"><img src="JH-009.png" alt="Cedar lattice screen in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.8</small><h3><a href="#JH-009">Cedar lattice screen</a></h3></div></article>
+<article class="card" id="PH-008" data-region="puerto-rico"><a class="shot" href="PH-008.png" aria-label="Enlarge Louvered window"><img src="PH-008.png" alt="Louvered window in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.8</small><h3><a href="#PH-008">Louvered window</a></h3></div></article>
+<article class="card" id="PH-009" data-region="puerto-rico"><a class="shot" href="PH-009.png" aria-label="Enlarge Window security bars"><img src="PH-009.png" alt="Window security bars in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.8</small><h3><a href="#PH-009">Window security bars</a></h3></div></article>
+<article class="card" id="PH-013" data-region="puerto-rico"><a class="shot" href="PH-013.png" aria-label="Enlarge Colonial double door"><img src="PH-013.png" alt="Colonial double door in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.8</small><h3><a href="#PH-013">Colonial double door</a></h3></div></article>
+<article class="card" id="PH-014" data-region="puerto-rico"><a class="shot" href="PH-014.png" aria-label="Enlarge Colonial shutter"><img src="PH-014.png" alt="Colonial shutter in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.8</small><h3><a href="#PH-014">Colonial shutter</a></h3></div></article>
+<article class="card" id="JH-001" data-region="japan"><a class="shot" href="JH-001.png" aria-label="Enlarge Half tatami"><img src="JH-001.png" alt="Half tatami in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.7</small><h3><a href="#JH-001">Half tatami</a></h3></div></article>
+<article class="card" id="JH-002" data-region="japan"><a class="shot" href="JH-002.png" aria-label="Enlarge Borderless tatami"><img src="JH-002.png" alt="Borderless tatami in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.7</small><h3><a href="#JH-002">Borderless tatami</a></h3></div></article>
+<article class="card" id="JH-003" data-region="japan"><a class="shot" href="JH-003.png" aria-label="Enlarge Dark cedar flooring"><img src="JH-003.png" alt="Dark cedar flooring in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.7</small><h3><a href="#JH-003">Dark cedar flooring</a></h3></div></article>
+<article class="card" id="JH-004" data-region="japan"><a class="shot" href="JH-004.png" aria-label="Enlarge Genkan entrance tile"><img src="JH-004.png" alt="Genkan entrance tile in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.7</small><h3><a href="#JH-004">Genkan entrance tile</a></h3></div></article>
+<article class="card" id="JH-005" data-region="japan"><a class="shot" href="JH-005.png" aria-label="Enlarge Raised genkan step"><img src="JH-005.png" alt="Raised genkan step in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.7</small><h3><a href="#JH-005">Raised genkan step</a></h3></div></article>
+<article class="card" id="JH-010" data-region="japan"><a class="shot" href="JH-010.png" aria-label="Enlarge Cedar post"><img src="JH-010.png" alt="Cedar post in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.7</small><h3><a href="#JH-010">Cedar post</a></h3></div></article>
+<article class="card" id="PH-001" data-region="puerto-rico"><a class="shot" href="PH-001.png" aria-label="Enlarge Cream stucco"><img src="PH-001.png" alt="Cream stucco in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.7</small><h3><a href="#PH-001">Cream stucco</a></h3></div></article>
+<article class="card" id="PH-002" data-region="puerto-rico"><a class="shot" href="PH-002.png" aria-label="Enlarge Turquoise stucco"><img src="PH-002.png" alt="Turquoise stucco in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.7</small><h3><a href="#PH-002">Turquoise stucco</a></h3></div></article>
+<article class="card" id="PH-003" data-region="puerto-rico"><a class="shot" href="PH-003.png" aria-label="Enlarge Sunflower yellow concrete"><img src="PH-003.png" alt="Sunflower yellow concrete in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.7</small><h3><a href="#PH-003">Sunflower yellow concrete</a></h3></div></article>
+<article class="card" id="PH-004" data-region="puerto-rico"><a class="shot" href="PH-004.png" aria-label="Enlarge Coral concrete"><img src="PH-004.png" alt="Coral concrete in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.7</small><h3><a href="#PH-004">Coral concrete</a></h3></div></article>
+<article class="card" id="PH-005" data-region="puerto-rico"><a class="shot" href="PH-005.png" aria-label="Enlarge White concrete"><img src="PH-005.png" alt="White concrete in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.7</small><h3><a href="#PH-005">White concrete</a></h3></div></article>
+<article class="card" id="PH-017" data-region="puerto-rico"><a class="shot" href="PH-017.png" aria-label="Enlarge Blue patterned floor tile"><img src="PH-017.png" alt="Blue patterned floor tile in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.7</small><h3><a href="#PH-017">Blue patterned floor tile</a></h3></div></article>
+<article class="card" id="PH-018" data-region="puerto-rico"><a class="shot" href="PH-018.png" aria-label="Enlarge White courtyard tile"><img src="PH-018.png" alt="White courtyard tile in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.7</small><h3><a href="#PH-018">White courtyard tile</a></h3></div></article>
+<article class="card" id="FT-001" data-region="shared"><a class="shot" href="FT-001.png" aria-label="Enlarge Town boundary marker"><img src="FT-001.png" alt="Town boundary marker in Minecraft" loading="lazy"></a><div class="card-text"><small>Shared · Block · 0.1.5</small><h3><a href="#FT-001">Town boundary marker</a></h3></div></article>
+<article class="card" id="FT-002" data-region="shared"><a class="shot" href="FT-002.png" aria-label="Enlarge Protected foundation stone"><img src="FT-002.png" alt="Protected foundation stone in Minecraft" loading="lazy"></a><div class="card-text"><small>Shared · Block · 0.1.5</small><h3><a href="#FT-002">Protected foundation stone</a></h3></div></article>
+<article class="card" id="RD-001" data-region="shared"><a class="shot" href="RD-001.png" aria-label="Enlarge Sidewalk slab"><img src="RD-001.png" alt="Sidewalk slab in Minecraft" loading="lazy"></a><div class="card-text"><small>Shared · Block · 0.1.5</small><h3><a href="#RD-001">Sidewalk slab</a></h3></div></article>
+<article class="card" id="RD-007" data-region="shared"><a class="shot" href="RD-007.png" aria-label="Enlarge Streetlight"><img src="RD-007.png" alt="Streetlight in Minecraft" loading="lazy"></a><div class="card-text"><small>Shared · Block · 0.1.5</small><h3><a href="#RD-007">Streetlight</a></h3></div></article>
+<article class="card" id="RJ-001" data-region="japan"><a class="shot" href="RJ-001.png" aria-label="Enlarge Japanese asphalt"><img src="RJ-001.png" alt="Japanese asphalt in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.5</small><h3><a href="#RJ-001">Japanese asphalt</a></h3></div></article>
+<article class="card" id="RP-001" data-region="puerto-rico"><a class="shot" href="RP-001.png" aria-label="Enlarge Puerto Rican asphalt"><img src="RP-001.png" alt="Puerto Rican asphalt in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.5</small><h3><a href="#RP-001">Puerto Rican asphalt</a></h3></div></article>
+<article class="card" id="JP-001" data-region="japan"><a class="shot" href="JP-001.png" aria-label="Enlarge Traditional tatami"><img src="JP-001.png" alt="Traditional tatami in Minecraft" loading="lazy"></a><div class="card-text"><small>Japan · Block · 0.1.3</small><h3><a href="#JP-001">Traditional tatami</a></h3></div></article>
+<article class="card" id="PR-001" data-region="puerto-rico"><a class="shot" href="PR-001.png" aria-label="Enlarge Coral stucco"><img src="PR-001.png" alt="Coral stucco in Minecraft" loading="lazy"></a><div class="card-text"><small>Puerto Rico · Block · 0.1.3</small><h3><a href="#PR-001">Coral stucco</a></h3></div></article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Sakura Flamboyan · Screenshots from Minecraft development worlds</footer>
+  <dialog aria-labelledby="image-title">
+    <img id="large-image" alt="">
+    <form method="dialog" class="caption">
+      <strong id="image-title"></strong>
+      <button>Close</button>
+    </form>
+  </dialog>
+  <script>
+    const tools = document.querySelector('.tools');
+    const search = document.querySelector('#search');
+    const count = document.querySelector('#count');
+    const filters = [...document.querySelectorAll('.regions button')];
+    const cards = [...document.querySelectorAll('.card')];
+    const dialog = document.querySelector('dialog');
+    const largeImage = document.querySelector('#large-image');
+    let region = '';
+
+    function filter() {
+      const query = search.value.trim().toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        card.hidden = (region && card.dataset.region !== region)
+          || !card.textContent.toLowerCase().includes(query);
+        if (!card.hidden) shown++;
+      }
+      count.textContent = shown === cards.length
+        ? shown + ' finished pieces · Newest first'
+        : shown + ' of ' + cards.length + ' pieces';
+    }
+
+    for (const button of filters) {
+      button.addEventListener('click', () => {
+        region = button.dataset.region;
+        for (const option of filters) option.setAttribute('aria-pressed', String(option === button));
+        filter();
+      });
+    }
+    function revealLinkedCard() {
+      if (!cards.some(card => '#' + card.id === location.hash && card.hidden)) return;
+      search.value = '';
+      filters[0].click();
+      document.getElementById(location.hash.slice(1)).scrollIntoView();
+    }
+    window.addEventListener('hashchange', revealLinkedCard);
+    search.addEventListener('input', filter);
+    tools.hidden = false;
+    for (const shot of document.querySelectorAll('a.shot')) {
+      shot.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+        event.preventDefault();
+        const title = shot.closest('.card').querySelector('h3').textContent;
+        document.querySelector('#image-title').textContent = title;
+        largeImage.src = shot.href;
+        largeImage.alt = title + ' in Minecraft';
+        dialog.showModal();
+      });
+    }
+  </script>
+</body>
+</html>
